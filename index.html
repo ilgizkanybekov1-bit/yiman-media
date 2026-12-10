@@ -49,7 +49,7 @@ body{
 .hd .ttl{font-size:26px;font-weight:700;letter-spacing:-.5px}
 .hd .sub{font-size:13px;color:var(--ink2);margin-top:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glassb);
-  padding:8px 13px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:var(--shadow)}
+  padding:8px 13px;border-radius:999px;font-size:13px;font-weight:500;box-shadow:var(--shadow);color:var(--ink);font-family:inherit;cursor:pointer}
 .chip .ic{width:16px;height:16px;color:var(--acc)}
 
 .card{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
@@ -283,6 +283,18 @@ body{
 .sheet p{text-align:center;color:var(--ink2);font-size:14px;line-height:1.5;margin-bottom:18px}
 .demoflag{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:#fff;
   background:var(--accgrad);padding:4px;letter-spacing:.4px;z-index:60}
+
+/* city picker */
+.citysearch{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--glassb);background:var(--glass);font-size:15px;color:var(--ink);outline:none;margin-bottom:8px}
+.gpsbtn{display:flex;align-items:center;gap:10px;width:100%;padding:13px 15px;border-radius:14px;background:rgba(11,176,137,.12);color:var(--accink);font-size:15px;font-weight:600;border:none;cursor:pointer;margin-bottom:10px}
+.gpsbtn .ic{width:19px;height:19px}
+.citylist{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cityrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.cityrow:active{background:rgba(11,176,137,.06)}
+.cityrow.sel{background:rgba(11,176,137,.12);border-color:rgba(11,176,137,.25)}
+.cityrow b{font-size:15px;font-weight:600;flex:1}
+.cityrow span{font-size:12px;color:var(--ink2)}
+.cityrow .ic{width:17px;height:17px;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -327,26 +339,20 @@ body{
   <!-- ================= НАМАЗ ================= -->
   <div class="screen on" id="s-namaz">
     <div class="hd">
-      <div><div class="ttl">Ассаламу алейкум</div><div class="sub">Бейшемби, 10-декабрь 2026</div></div>
-      <span class="chip"><svg class="ic"><use href="#i-pin"/></svg>Бишкек</span>
+      <div><div class="ttl">Ассаламу алейкум</div><div class="sub" id="n-date">—</div></div>
+      <button class="chip" onclick="openCityPicker()"><svg class="ic"><use href="#i-pin"/></svg><span id="n-city">Бишкек</span></button>
     </div>
     <div class="card hero">
       <div class="ring"></div>
       <div class="lab">Кийинки намаз</div>
-      <div class="name">Бешим</div>
-      <div class="big">13:02</div>
-      <div class="cd">01 саат 24 мүнөттөн кийин</div>
+      <div class="name" id="n-next-name">—</div>
+      <div class="big" id="n-next-time">—</div>
+      <div class="cd" id="n-countdown">—</div>
     </div>
-    <div class="list">
-      <div class="t"><svg class="ic"><use href="#i-clock"/></svg><b>Багымдат</b><span class="time">05:12</span></div>
-      <div class="t on"><svg class="ic"><use href="#i-clock"/></svg><b>Бешим</b><span class="time">13:02</span></div>
-      <div class="t"><svg class="ic"><use href="#i-clock"/></svg><b>Аср</b><span class="time">16:28</span></div>
-      <div class="t"><svg class="ic"><use href="#i-clock"/></svg><b>Шам</b><span class="time">18:40</span></div>
-      <div class="t"><svg class="ic"><use href="#i-clock"/></svg><b>Куптан</b><span class="time">20:05</span></div>
-    </div>
+    <div class="list" id="n-list"></div>
     <div class="grid2">
-      <div class="card mini"><svg class="ic"><use href="#i-compass"/></svg><div class="k">Кыбыла</div><div class="v">245° түштүк-батыш</div></div>
-      <div class="card mini"><svg class="ic"><use href="#i-cal"/></svg><div class="k">Бүгүн</div><div class="v">10-декабрь, Бейшемби</div></div>
+      <div class="card mini"><svg class="ic"><use href="#i-compass"/></svg><div class="k">Кыбыла</div><div class="v" id="n-qibla">—</div></div>
+      <div class="card mini"><svg class="ic"><use href="#i-cal"/></svg><div class="k">Бүгүн</div><div class="v" id="n-today">—</div></div>
     </div>
   </div>
 
@@ -449,11 +455,7 @@ body{
     </div>
     <div class="sec">Бүгүнкү намаздар</div>
     <div class="hint"><svg class="ic"><use href="#i-plus"/></svg>Намаз убактысы киргенде басып белгилеңиз</div>
-    <div class="pr" data-st="okudu" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>Багымдат</b><span class="tm">05:12</span><span class="st"></span></div>
-    <div class="pr" data-st="okudu" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>Бешим</b><span class="tm">13:02</span><span class="st"></span></div>
-    <div class="pr" data-st="kazy" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>Аср</b><span class="tm">16:28</span><span class="st"></span></div>
-    <div class="pr" data-st="" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>Шам</b><span class="tm">18:40</span><span class="st"></span></div>
-    <div class="pr locked" data-st="lock"><svg class="ic"><use href="#i-lock"/></svg><b>Куптан</b><span class="tm">20:05</span><span class="st">убакыт келе элек</span></div>
+    <div id="a-prlist"></div>
     <div class="sec">Жакшы амалдар</div>
     <div class="hint"><svg class="ic"><use href="#i-plus"/></svg>Аткарган амалыңызды басып белгилеңиз</div>
     <div class="deed" data-done="1" onclick="toggleDeed(this)"><svg class="ic"><use href="#i-book"/></svg><b>Куран окуу</b><span class="mt">32 аят</span><span class="st"></span></div>
@@ -533,15 +535,15 @@ body{
   <!-- ================= ОРОЗО ================= -->
   <div class="screen" id="s-orozo">
     <button class="back" onclick="go('dagy',navBtn('dagy'))"><svg class="ic"><use href="#i-back"/></svg>Дагы</button>
-    <div class="hd" style="padding-top:2px"><div><div class="ttl">Орозо</div><div class="sub">Бүгүн · Бейшемби, 10-декабрь</div></div></div>
+    <div class="hd" style="padding-top:2px"><div><div class="ttl">Орозо</div><div class="sub" id="o-date">—</div></div></div>
     <div class="card ohero">
       <div class="lab" id="olabel">Ифтарга чейин</div>
       <div class="big" id="ocount">00:00:00</div>
       <div class="sub">Орозо ачууга калган убакыт</div>
     </div>
     <div class="otimes">
-      <div class="card otime"><svg class="ic"><use href="#i-clock"/></svg><div class="k">Имсак (саарлык)</div><div class="v">05:12</div></div>
-      <div class="card otime"><svg class="ic"><use href="#i-moon"/></svg><div class="k">Ифтар (ооз ачуу)</div><div class="v">18:40</div></div>
+      <div class="card otime"><svg class="ic"><use href="#i-clock"/></svg><div class="k">Имсак (саарлык)</div><div class="v" id="o-imsak">—</div></div>
+      <div class="card otime"><svg class="ic"><use href="#i-moon"/></svg><div class="k">Ифтар (ооз ачуу)</div><div class="v" id="o-iftar">—</div></div>
     </div>
     <div class="card acard">
       <div class="meta"><div class="av"><svg class="ic"><use href="#i-cal"/></svg></div>Рамазан айы</div>
@@ -556,7 +558,7 @@ body{
     <div class="hd" style="padding-top:2px"><div><div class="ttl">Жөндөөлөр</div><div class="sub">Тууралоолор</div></div></div>
     <div class="sec">Жалпы</div>
     <div class="setgrp">
-      <div class="setrow"><svg class="ic"><use href="#i-pin"/></svg><b>Шаар</b><span class="val">Бишкек</span></div>
+      <div class="setrow" onclick="openCityPicker()" style="cursor:pointer"><svg class="ic"><use href="#i-pin"/></svg><b>Шаар</b><span class="val" id="s-city">Бишкек</span><svg class="ic" style="width:16px;height:16px;color:var(--ink3)"><use href="#i-chev"/></svg></div>
       <div class="setrow"><svg class="ic"><use href="#i-clock"/></svg><b>Эсептөө ыкмасы</b><span class="val">Диянат</span></div>
       <div class="setrow"><svg class="ic"><use href="#i-book"/></svg><b>Тил</b><span class="val">Кыргызча</span></div>
     </div>
@@ -696,8 +698,6 @@ function updateRing(){
   document.getElementById('leg-namaz').textContent=prayed+'/'+total;
   document.getElementById('ring-namaz').setAttribute('stroke-dashoffset',565*(1-prayed/total));
 }
-document.querySelectorAll('#s-amal .pr:not(.locked)').forEach(renderPr);
-updateRing();
 document.querySelectorAll('#s-amal .deed').forEach(renderDeed);
 updateDeeds();
 
@@ -729,21 +729,188 @@ function startQibla(){
 }
 updateCompass();
 
-/* ---- Орозо таймер ---- */
-function tickOrozo(){
-  var el=document.getElementById('ocount');if(!el)return;
-  var now=new Date();
-  var imsak=new Date(now);imsak.setHours(5,12,0,0);
-  var iftar=new Date(now);iftar.setHours(18,40,0,0);
-  var target,label;
-  if(now<imsak){target=imsak;label='Имсакка чейин';}
-  else if(now<iftar){target=iftar;label='Ифтарга чейин';}
-  else{target=new Date(imsak.getTime()+86400000);label='Имсакка чейин';}
-  var diff=Math.max(0,target-now),h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-  el.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
-  var lb=document.getElementById('olabel');if(lb)lb.textContent=label;
+/* ======= Намаз убактысы — PixelPray алгоритми (praytimes.org, «Насаат» подгонка) ======= */
+var _R=Math.PI/180;
+var FA=18.0,IA=15.0,F_OFF=-0.6,SR_OFF=-0.5,DH_OFF=0.0,AS_OFF=1.5,MG_OFF=7.0,IS_OFF=5.5;
+function _ds(d){return Math.sin(d*_R);}function _dc(d){return Math.cos(d*_R);}function _dt(d){return Math.tan(d*_R);}
+function _deg(r){return r/_R;}
+function _fa(a){return a-360*Math.floor(a/360);}
+function _fh(a){return a-24*Math.floor(a/24);}
+function _fm(n,m){return ((n%m)+m)%m;}
+function _jul(y,m,d){if(m<=2){y-=1;m+=12;}var a=Math.floor(y/100),b=2-a+Math.floor(a/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+b-1524.5;}
+function _sun(jd){var d=jd-2451545.0;
+  var g=_fa(357.529+0.98560028*d),q=_fa(280.459+0.98564736*d);
+  var l=_fa(q+1.915*_ds(g)+0.020*_ds(2*g)),e=23.439-0.00000036*d;
+  var ra=_deg(Math.atan2(_dc(e)*_ds(l),_dc(l)))/15.0;
+  return [_deg(Math.asin(_ds(e)*_ds(l))), q/15.0-_fh(ra)];}
+function _mid(jd,t){return _fh(12-_sun(jd+t)[1]);}
+function _at(jd,angle,t,lat,ccw){var decl=_sun(jd+t)[0],noon=_mid(jd,t);
+  var x=_deg(Math.acos((-_ds(angle)-_ds(decl)*_ds(lat))/(_dc(decl)*_dc(lat))))/15.0;return noon+(ccw?-x:x);}
+function _asr(jd,f,t,lat){var decl=_sun(jd+t)[0];
+  var angle=-_deg(Math.atan(1/(f+_dt(Math.abs(lat-decl)))));return _at(jd,angle,t,lat,false);}
+function _hiLat(t){var sr=t[1],ss=t[4];if(isNaN(sr)||isNaN(ss))return;
+  var night=24-(ss-sr),fm=FA/60*night;if(isNaN(t[0])||sr-t[0]>fm)t[0]=sr-fm;
+  var im=IA/60*night;if(isNaN(t[5])||t[5]-ss>im)t[5]=ss+im;}
+function _rawHours(y,mo,d,lat,lon,tz){var jd=_jul(y,mo,d)-lon/(15*24.0);
+  var t=[5,6,12,13,18,18],guess=t.slice();
+  for(var r=0;r<2;r++){var p=t.map(function(v,i){return (isNaN(v)?guess[i]:v)/24.0;});
+    t=[_at(jd,FA,p[0],lat,true),_at(jd,0.833,p[1],lat,true),_mid(jd,p[2]),
+       _asr(jd,2.0,p[3],lat),_at(jd,0.833,p[4],lat,false),_at(jd,IA,p[5],lat,false)];}
+  _hiLat(t);var sh=tz-lon/15.0;return t.map(function(x){return x+sh;});}
+function prayerMins(lat,lon,tz,y,mo,d){var h=_rawHours(y,mo,d,lat,lon,tz),off=[F_OFF,SR_OFF,DH_OFF,AS_OFF,MG_OFF,IS_OFF];
+  return h.map(function(x,i){return _fm(Math.round((x+off[i]/60)*60),1440);});}
+function _p2(n){return (n<10?'0':'')+n;}
+function fmtM(m){return _p2(Math.floor(m/60))+':'+_p2(m%60);}
+
+/* --- Шаарлар (PixelPray тизмеси) --- */
+var CITIES=[
+ {name:"Бишкек",country:"Кыргызстан",lat:42.8746,lon:74.5698,zone:"Asia/Bishkek"},
+ {name:"Ош",country:"Кыргызстан",lat:40.5283,lon:72.7985,zone:"Asia/Bishkek"},
+ {name:"Жалал-Абад",country:"Кыргызстан",lat:40.9333,lon:73.0000,zone:"Asia/Bishkek"},
+ {name:"Каракол",country:"Кыргызстан",lat:42.4907,lon:78.3936,zone:"Asia/Bishkek"},
+ {name:"Токмок",country:"Кыргызстан",lat:42.8421,lon:75.3015,zone:"Asia/Bishkek"},
+ {name:"Кара-Балта",country:"Кыргызстан",lat:42.8146,lon:73.8489,zone:"Asia/Bishkek"},
+ {name:"Нарын",country:"Кыргызстан",lat:41.4287,lon:75.9911,zone:"Asia/Bishkek"},
+ {name:"Талас",country:"Кыргызстан",lat:42.5228,lon:72.2427,zone:"Asia/Bishkek"},
+ {name:"Баткен",country:"Кыргызстан",lat:40.0563,lon:70.8194,zone:"Asia/Bishkek"},
+ {name:"Балыкчы",country:"Кыргызстан",lat:42.4600,lon:76.1870,zone:"Asia/Bishkek"},
+ {name:"Чолпон-Ата",country:"Кыргызстан",lat:42.6496,lon:77.0828,zone:"Asia/Bishkek"},
+ {name:"Өзгөн",country:"Кыргызстан",lat:40.7699,lon:73.3007,zone:"Asia/Bishkek"},
+ {name:"Кызыл-Кыя",country:"Кыргызстан",lat:40.2567,lon:72.1279,zone:"Asia/Bishkek"},
+ {name:"Алматы",country:"Казахстан",lat:43.2389,lon:76.8897,zone:"Asia/Almaty"},
+ {name:"Астана",country:"Казахстан",lat:51.1694,lon:71.4491,zone:"Asia/Almaty"},
+ {name:"Шымкент",country:"Казахстан",lat:42.3417,lon:69.5901,zone:"Asia/Almaty"},
+ {name:"Ташкент",country:"Узбекистан",lat:41.2995,lon:69.2401,zone:"Asia/Tashkent"},
+ {name:"Самарканд",country:"Узбекистан",lat:39.6542,lon:66.9597,zone:"Asia/Samarkand"},
+ {name:"Андижан",country:"Узбекистан",lat:40.7821,lon:72.3442,zone:"Asia/Tashkent"},
+ {name:"Фергана",country:"Узбекистан",lat:40.3864,lon:71.7864,zone:"Asia/Tashkent"},
+ {name:"Душанбе",country:"Таджикистан",lat:38.5598,lon:68.7870,zone:"Asia/Dushanbe"},
+ {name:"Москва",country:"Россия",lat:55.7558,lon:37.6173,zone:"Europe/Moscow"},
+ {name:"Санкт-Петербург",country:"Россия",lat:59.9343,lon:30.3351,zone:"Europe/Moscow"},
+ {name:"Казань",country:"Россия",lat:55.7963,lon:49.1088,zone:"Europe/Moscow"},
+ {name:"Екатеринбург",country:"Россия",lat:56.8389,lon:60.6057,zone:"Asia/Yekaterinburg"},
+ {name:"Новосибирск",country:"Россия",lat:55.0084,lon:82.9357,zone:"Asia/Novosibirsk"},
+ {name:"Урумчи",country:"Китай",lat:43.8256,lon:87.6168,zone:"Asia/Urumqi"},
+ {name:"Стамбул",country:"Турция",lat:41.0082,lon:28.9784,zone:"Europe/Istanbul"},
+ {name:"Дубай",country:"ОАЭ",lat:25.2048,lon:55.2708,zone:"Asia/Dubai"},
+ {name:"Мекка",country:"Саудовская Аравия",lat:21.3891,lon:39.8579,zone:"Asia/Riyadh"},
+ {name:"Медина",country:"Саудовская Аравия",lat:24.5247,lon:39.5692,zone:"Asia/Riyadh"},
+ {name:"Берлин",country:"Германия",lat:52.5200,lon:13.4050,zone:"Europe/Berlin"},
+ {name:"Лондон",country:"Великобритания",lat:51.5074,lon:-0.1278,zone:"Europe/London"},
+ {name:"Нью-Йорк",country:"США",lat:40.7128,lon:-74.0060,zone:"America/New_York"}
+];
+function _hav(a,b,c,d){var dLa=(c-a)*_R,dLo=(d-b)*_R;var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a*_R)*Math.cos(c*_R)*Math.sin(dLo/2)*Math.sin(dLo/2);return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function nearestCity(lat,lon){var best=CITIES[0],bd=1e9;CITIES.forEach(function(c){var d=_hav(lat,lon,c.lat,c.lon);if(d<bd){bd=d;best=c;}});return best;}
+
+/* --- Часовой пояс / дата --- */
+function zoneOffset(zone,dt){try{
+  var s=new Intl.DateTimeFormat('en-US',{timeZone:zone,timeZoneName:'shortOffset'}).formatToParts(dt).find(function(p){return p.type==='timeZoneName';}).value;
+  var m=s.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/);if(!m)return 6;var hh=parseInt(m[1],10);
+  return hh+(m[2]?(hh<0?-1:1)*parseInt(m[2],10)/60:0);}catch(e){return 6;}}
+function zoneParts(zone,dt){var o={};
+  new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(dt).forEach(function(p){o[p.type]=p.value;});
+  return {y:+o.year,mo:+o.month,d:+o.day,h:+o.hour,mi:+o.minute,s:+o.second};}
+var KY_WD=['Жекшемби','Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума','Ишемби'];
+var KY_MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+function wdName(y,mo,d){return KY_WD[new Date(Date.UTC(y,mo-1,d)).getUTCDay()];}
+
+/* --- Орду (шаар) --- */
+function loadPlace(){try{var s=localStorage.getItem('place');if(s)return JSON.parse(s);}catch(e){}return {name:"Бишкек",lat:42.8746,lon:74.5698,zone:"Asia/Bishkek",auto:false};}
+function savePlace(){try{localStorage.setItem('place',JSON.stringify(PLACE));}catch(e){}}
+var PLACE=loadPlace();
+var PRAY=[['fajr','Багымдат'],['dhuhr','Бешим'],['asr','Аср'],['maghrib','Шам'],['isha','Куптан']];
+var PT=null,PT_KEY='',AMAL_MASK='';
+
+function buildAll(){
+  var now=new Date(),zp=zoneParts(PLACE.zone,now),tz=zoneOffset(PLACE.zone,now);
+  var m=prayerMins(PLACE.lat,PLACE.lon,tz,zp.y,zp.mo,zp.d);
+  PT={fajr:m[0],sunrise:m[1],dhuhr:m[2],asr:m[3],maghrib:m[4],isha:m[5]};
+  // Намаз тизмеси
+  var nl=document.getElementById('n-list');
+  if(nl)nl.innerHTML=PRAY.map(function(p){return '<div class="t" data-k="'+p[0]+'"><svg class="ic"><use href="#i-clock"/></svg><b>'+p[1]+'</b><span class="time">'+fmtM(PT[p[0]])+'</span></div>';}).join('');
+  // Даталар, шаар
+  var dstr=wdName(zp.y,zp.mo,zp.d)+', '+zp.d+'-'+KY_MON[zp.mo-1]+' '+zp.y;
+  var sm=document.getElementById('n-date');if(sm)sm.textContent=dstr;
+  var nc=document.getElementById('n-city');if(nc)nc.textContent=PLACE.name;
+  var scy=document.getElementById('s-city');if(scy)scy.textContent=PLACE.name;
+  var nt=document.getElementById('n-today');if(nt)nt.textContent=zp.d+'-'+KY_MON[zp.mo-1]+', '+wdName(zp.y,zp.mo,zp.d);
+  var oi=document.getElementById('o-imsak');if(oi)oi.textContent=fmtM(PT.fajr);
+  var of=document.getElementById('o-iftar');if(of)of.textContent=fmtM(PT.maghrib);
+  var od=document.getElementById('o-date');if(od)od.textContent='Бүгүн · '+wdName(zp.y,zp.mo,zp.d)+', '+zp.d+'-'+KY_MON[zp.mo-1];
+  // Кыбыла
+  QB.qibla=qiblaBearing(PLACE.lat,PLACE.lon);
+  var nq=document.getElementById('n-qibla');if(nq)nq.textContent=Math.round(QB.qibla)+'°';
+  var qc=document.getElementById('qcity');if(qc)qc.textContent=PLACE.name;
+  updateCompass();
+  AMAL_MASK='';buildAmal();
+  PT_KEY=zp.y+'-'+zp.mo+'-'+zp.d+'|'+PLACE.name;
 }
-setInterval(tickOrozo,1000);tickOrozo();
+function buildAmal(){
+  var al=document.getElementById('a-prlist');if(!al)return;
+  var nowSec=curSec();
+  var prev={};document.querySelectorAll('#s-amal .pr').forEach(function(el){if(!el.classList.contains('locked'))prev[el.dataset.k]=el.dataset.st||'';});
+  al.innerHTML=PRAY.map(function(p){var mins=PT[p[0]],future=mins*60>nowSec;
+    if(future)return '<div class="pr locked" data-k="'+p[0]+'"><svg class="ic"><use href="#i-lock"/></svg><b>'+p[1]+'</b><span class="tm">'+fmtM(mins)+'</span><span class="st">убакыт келе элек</span></div>';
+    return '<div class="pr" data-k="'+p[0]+'" data-st="'+(prev[p[0]]||'')+'" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>'+p[1]+'</b><span class="tm">'+fmtM(mins)+'</span><span class="st"></span></div>';}).join('');
+  document.querySelectorAll('#s-amal .pr:not(.locked)').forEach(renderPr);
+  updateRing();
+}
+function curSec(){var zp=zoneParts(PLACE.zone,new Date());return zp.h*3600+zp.mi*60+zp.s;}
+function cd(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h>0?_p2(h)+' саат ':'')+_p2(m)+' мүнөт калды';}
+function hms(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return _p2(h)+':'+_p2(m)+':'+_p2(s);}
+
+function tick(){
+  if(!PT)return;
+  var zp=zoneParts(PLACE.zone,new Date());
+  var key=zp.y+'-'+zp.mo+'-'+zp.d+'|'+PLACE.name;
+  if(key!==PT_KEY){buildAll();return;}
+  var nowSec=zp.h*3600+zp.mi*60+zp.s;
+  var order=['fajr','dhuhr','asr','maghrib','isha'],nextK=null,tomorrow=false;
+  for(var i=0;i<order.length;i++){if(PT[order[i]]*60>nowSec){nextK=order[i];break;}}
+  var nextSec;if(!nextK){nextK='fajr';nextSec=PT.fajr*60+86400;tomorrow=true;}else nextSec=PT[nextK]*60;
+  var nm='';PRAY.forEach(function(p){if(p[0]===nextK)nm=p[1];});
+  var e;
+  if(e=document.getElementById('n-next-name'))e.textContent=nm;
+  if(e=document.getElementById('n-next-time'))e.textContent=fmtM(PT[nextK]);
+  if(e=document.getElementById('n-countdown'))e.textContent=cd(nextSec-nowSec);
+  document.querySelectorAll('#n-list .t').forEach(function(el){el.classList.toggle('on',!tomorrow&&el.dataset.k===nextK);});
+  // Орозо
+  var imsak=PT.fajr*60,iftar=PT.maghrib*60,tgt,lab;
+  if(nowSec<imsak){tgt=imsak;lab='Имсакка чейин';}else if(nowSec<iftar){tgt=iftar;lab='Ифтарга чейин';}else{tgt=imsak+86400;lab='Имсакка чейин';}
+  if(e=document.getElementById('ocount'))e.textContent=hms(tgt-nowSec);
+  if(e=document.getElementById('olabel'))e.textContent=lab;
+  // Амал кулпу абалы өзгөрсө — кайра түз
+  var mask=PRAY.map(function(p){return PT[p[0]]*60>nowSec?1:0;}).join('');
+  if(mask!==AMAL_MASK){AMAL_MASK=mask;buildAmal();}
+}
+
+/* --- Шаар тандоо --- */
+function openCityPicker(){
+  document.getElementById('sheetbody').innerHTML=
+    '<div class="grab"></div><h3 style="margin-bottom:12px">Шаарды тандаңыз</h3>'+
+    '<button class="gpsbtn" onclick="useGps()"><svg class="ic"><use href="#i-pin"/></svg>Жайгашуум боюнча (GPS)</button>'+
+    '<input class="citysearch" id="citysearch" placeholder="Шаар издөө" oninput="renderCityList()">'+
+    '<div class="citylist" id="citylist"></div>';
+  document.getElementById('sheet').classList.add('on');
+  renderCityList();
+}
+function renderCityList(){
+  var inp=document.getElementById('citysearch'),q=(inp?inp.value:'').trim().toLowerCase();
+  var list=CITIES.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>=0||c.country.toLowerCase().indexOf(q)>=0;});
+  document.getElementById('citylist').innerHTML=list.map(function(c){
+    var sel=(c.name===PLACE.name)?' sel':'';
+    return '<div class="cityrow'+sel+'" onclick="selectCity(\''+c.name+'\')"><svg class="ic"><use href="#i-pin"/></svg><b>'+c.name+'</b><span>'+c.country+'</span>'+(sel?'<svg class="ic"><use href="#i-check"/></svg>':'')+'</div>';}).join('');
+}
+function selectCity(name){var c=null;CITIES.forEach(function(x){if(x.name===name)c=x;});if(!c)return;
+  PLACE={name:c.name,lat:c.lat,lon:c.lon,zone:c.zone,auto:false};savePlace();buildAll();tick();closeSheet();}
+function useGps(){
+  if(!navigator.geolocation)return;
+  navigator.geolocation.getCurrentPosition(function(p){var n=nearestCity(p.coords.latitude,p.coords.longitude);
+    PLACE={name:n.name,lat:p.coords.latitude,lon:p.coords.longitude,zone:n.zone,auto:true};savePlace();buildAll();tick();closeSheet();},function(){});
+}
+
+buildAll();tick();setInterval(tick,1000);
 
 /* ---- Жөндөөлөр ---- */
 function setPref(k,v){try{localStorage.setItem('pref_'+k,v?'1':'0');}catch(e){}}
