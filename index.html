@@ -82,6 +82,40 @@ body{
 .mini .k{font-size:13px;color:var(--ink2)}
 .mini .v{font-size:17px;font-weight:600;margin-top:2px}
 
+/* namaz (PixelPray раскладка) */
+.nhd{align-items:center}
+.citychip{gap:8px;padding:9px 15px}
+.citychip .cdot{width:9px;height:9px;border-radius:50%;background:var(--acc);flex:none}
+.citychip .chevd{width:14px;height:14px;color:var(--ink3);transform:rotate(90deg)}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:var(--glass);border:1px solid var(--glassb);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
+.iconbtn .ic{width:20px;height:20px;color:var(--ink2)}
+.nextwrap{padding:14px 6px 20px}
+.nlab{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:.3px;margin-bottom:8px}
+.ntitle{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.05;color:var(--ink)}
+.ntitle .ntime{background:var(--accgrad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ncd{font-size:17px;color:var(--ink2);margin-top:12px;font-weight:500}
+.ncd b{color:var(--accink);font-weight:700;font-variant-numeric:tabular-nums}
+.daynav{display:flex;align-items:center;gap:8px;padding:12px 10px;margin-bottom:12px}
+.navarr{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(11,176,137,.1);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.navarr .ic{width:20px;height:20px;color:var(--accink)}
+.dayinfo{flex:1;text-align:center}
+.dayinfo .dday{font-size:16px;font-weight:700;color:var(--ink)}
+.dayinfo .dhij{font-size:12.5px;color:var(--accink);font-weight:500;margin-top:2px}
+.todaybtn{display:none;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;padding:11px 20px;border-radius:999px;
+  background:var(--glassb);border:1px solid var(--line);color:var(--accink);font-size:14px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.todaybtn.show{display:flex}
+.todaybtn .ic{width:16px;height:16px}
+.prayers{padding:4px 6px}
+.prow{display:flex;align-items:center;justify-content:space-between;padding:15px 14px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:none}
+.prow .pn{font-size:16px;color:var(--ink2);font-weight:500;display:flex;align-items:center;gap:9px}
+.prow .pt{font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.prow.sunrise .pn,.prow.sunrise .pt{color:var(--ink3);font-weight:500}
+.prow.next .pn{color:var(--accink);font-weight:700}
+.prow.next .pt{color:var(--accink)}
+.prow .ndot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+.swipehint{text-align:center;font-size:12px;color:var(--ink3);margin:14px 0 4px}
+
 /* quran */
 .qsearch{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--glassb);background:var(--glass);font-size:15px;color:var(--ink);margin-bottom:8px;outline:none}
 .qsearch::placeholder{color:var(--ink3)}
@@ -338,22 +372,23 @@ body{
 
   <!-- ================= НАМАЗ ================= -->
   <div class="screen on" id="s-namaz">
-    <div class="hd">
-      <div><div class="ttl">Ассаламу алейкум</div><div class="sub" id="n-date">—</div></div>
-      <button class="chip" onclick="openCityPicker()"><svg class="ic"><use href="#i-pin"/></svg><span id="n-city">Бишкек</span></button>
+    <div class="hd nhd">
+      <button class="chip citychip" onclick="openCityPicker()"><span class="cdot"></span><span id="n-city">Бишкек</span><svg class="ic chevd"><use href="#i-chev"/></svg></button>
+      <button class="iconbtn" onclick="go('settings',navBtn('dagy'))"><svg class="ic"><use href="#i-cog"/></svg></button>
     </div>
-    <div class="card hero">
-      <div class="ring"></div>
-      <div class="lab">Кийинки намаз</div>
-      <div class="name" id="n-next-name">—</div>
-      <div class="big" id="n-next-time">—</div>
-      <div class="cd" id="n-countdown">—</div>
+    <div class="nextwrap">
+      <div class="nlab">Кийинки намаз</div>
+      <div class="ntitle"><span id="n-next-name">—</span>&nbsp;<span id="n-next-time" class="ntime">—</span></div>
+      <div class="ncd"><span id="n-cd-name">—</span> <b id="n-countdown">—</b> калды</div>
     </div>
-    <div class="list" id="n-list"></div>
-    <div class="grid2">
-      <div class="card mini"><svg class="ic"><use href="#i-compass"/></svg><div class="k">Кыбыла</div><div class="v" id="n-qibla">—</div></div>
-      <div class="card mini"><svg class="ic"><use href="#i-cal"/></svg><div class="k">Бүгүн</div><div class="v" id="n-today">—</div></div>
+    <div class="card daynav">
+      <button class="navarr" onclick="changeDay(-1)" aria-label="Мурунку күн"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div class="dayinfo"><div class="dday" id="n-date">—</div><div class="dhij" id="n-hijri">—</div></div>
+      <button class="navarr" onclick="changeDay(1)" aria-label="Кийинки күн"><svg class="ic"><use href="#i-chev"/></svg></button>
     </div>
+    <button class="todaybtn" id="n-todaybtn" onclick="goToday()"><svg class="ic"><use href="#i-clock"/></svg>Бүгүнгө кайтуу</button>
+    <div class="card prayers" id="n-list"></div>
+    <div class="swipehint">Солго же оңго сүрүңүз — башка күн</div>
   </div>
 
   <!-- ================= КУРАН ================= -->
@@ -820,32 +855,58 @@ function loadPlace(){try{var s=localStorage.getItem('place');if(s)return JSON.pa
 function savePlace(){try{localStorage.setItem('place',JSON.stringify(PLACE));}catch(e){}}
 var PLACE=loadPlace();
 var PRAY=[['fajr','Багымдат'],['dhuhr','Бешим'],['asr','Аср'],['maghrib','Шам'],['isha','Куптан']];
-var PT=null,PT_KEY='',AMAL_MASK='';
+var ROWS=[['fajr','Багымдат'],['sunrise','Күн чыгуу'],['dhuhr','Бешим'],['asr','Аср'],['maghrib','Шам'],['isha','Куптан']];
+var DATIVE={fajr:'Багымдатка',dhuhr:'Бешимге',asr:'Асрга',maghrib:'Шамга',isha:'Куптанга'};
+var PT=null,PT_KEY='',AMAL_MASK='',VIEW_OFF=0;
+
+function dayMins(off){
+  var base=new Date(Date.now()+off*86400000);
+  var zp=zoneParts(PLACE.zone,base),tz=zoneOffset(PLACE.zone,base);
+  var m=prayerMins(PLACE.lat,PLACE.lon,tz,zp.y,zp.mo,zp.d);
+  return {zp:zp,t:{fajr:m[0],sunrise:m[1],dhuhr:m[2],asr:m[3],maghrib:m[4],isha:m[5]}};
+}
+function hijri(y,mo,d){try{
+  var o={};new Intl.DateTimeFormat('ru-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date(Date.UTC(y,mo-1,d,12))).forEach(function(p){o[p.type]=p.value;});
+  return o.day+' '+o.month+' '+o.year;}catch(e){return '';}}
 
 function buildAll(){
-  var now=new Date(),zp=zoneParts(PLACE.zone,now),tz=zoneOffset(PLACE.zone,now);
-  var m=prayerMins(PLACE.lat,PLACE.lon,tz,zp.y,zp.mo,zp.d);
-  PT={fajr:m[0],sunrise:m[1],dhuhr:m[2],asr:m[3],maghrib:m[4],isha:m[5]};
-  // Намаз тизмеси
-  var nl=document.getElementById('n-list');
-  if(nl)nl.innerHTML=PRAY.map(function(p){return '<div class="t" data-k="'+p[0]+'"><svg class="ic"><use href="#i-clock"/></svg><b>'+p[1]+'</b><span class="time">'+fmtM(PT[p[0]])+'</span></div>';}).join('');
-  // Даталар, шаар
-  var dstr=wdName(zp.y,zp.mo,zp.d)+', '+zp.d+'-'+KY_MON[zp.mo-1]+' '+zp.y;
-  var sm=document.getElementById('n-date');if(sm)sm.textContent=dstr;
+  var d0=dayMins(0),zp=d0.zp;PT=d0.t;
   var nc=document.getElementById('n-city');if(nc)nc.textContent=PLACE.name;
   var scy=document.getElementById('s-city');if(scy)scy.textContent=PLACE.name;
-  var nt=document.getElementById('n-today');if(nt)nt.textContent=zp.d+'-'+KY_MON[zp.mo-1]+', '+wdName(zp.y,zp.mo,zp.d);
   var oi=document.getElementById('o-imsak');if(oi)oi.textContent=fmtM(PT.fajr);
   var of=document.getElementById('o-iftar');if(of)of.textContent=fmtM(PT.maghrib);
   var od=document.getElementById('o-date');if(od)od.textContent='Бүгүн · '+wdName(zp.y,zp.mo,zp.d)+', '+zp.d+'-'+KY_MON[zp.mo-1];
-  // Кыбыла
   QB.qibla=qiblaBearing(PLACE.lat,PLACE.lon);
-  var nq=document.getElementById('n-qibla');if(nq)nq.textContent=Math.round(QB.qibla)+'°';
   var qc=document.getElementById('qcity');if(qc)qc.textContent=PLACE.name;
   updateCompass();
+  VIEW_OFF=0;buildDayList();
   AMAL_MASK='';buildAmal();
   PT_KEY=zp.y+'-'+zp.mo+'-'+zp.d+'|'+PLACE.name;
 }
+function buildDayList(){
+  var dd=dayMins(VIEW_OFF),zp=dd.zp,t=dd.t;
+  var dayEl=document.getElementById('n-date');if(dayEl)dayEl.textContent=wdName(zp.y,zp.mo,zp.d)+', '+zp.d+'-'+KY_MON[zp.mo-1];
+  var hj=document.getElementById('n-hijri');
+  if(hj){var pfx=VIEW_OFF===0?'Бүгүн':VIEW_OFF===1?'Эртең':VIEW_OFF===-1?'Кечээ':(VIEW_OFF>0?'+'+VIEW_OFF+' күн':VIEW_OFF+' күн');
+    hj.textContent=pfx+' · '+hijri(zp.y,zp.mo,zp.d);}
+  var tb=document.getElementById('n-todaybtn');if(tb)tb.classList.toggle('show',VIEW_OFF!==0);
+  var nl=document.getElementById('n-list');
+  if(nl)nl.innerHTML=ROWS.map(function(p){var sr=p[0]==='sunrise'?' sunrise':'';
+    return '<div class="prow'+sr+'" data-k="'+p[0]+'"><span class="pn">'+p[1]+'</span><span class="pt">'+fmtM(t[p[0]])+'</span></div>';}).join('');
+  markNext();
+}
+function markNext(){
+  var nl=document.getElementById('n-list');if(!nl)return;
+  nl.querySelectorAll('.prow').forEach(function(el){el.classList.remove('next');var dot=el.querySelector('.ndot');if(dot)dot.remove();});
+  if(VIEW_OFF!==0||!PT)return;
+  var nowSec=curSec(),order=['fajr','dhuhr','asr','maghrib','isha'],nk=null;
+  for(var i=0;i<order.length;i++){if(PT[order[i]]*60>nowSec){nk=order[i];break;}}
+  if(!nk)return;
+  var row=nl.querySelector('.prow[data-k="'+nk+'"]');
+  if(row){row.classList.add('next');var pn=row.querySelector('.pn');if(pn&&!pn.querySelector('.ndot'))pn.insertAdjacentHTML('afterbegin','<span class="ndot"></span>');}
+}
+function changeDay(step){VIEW_OFF+=step;buildDayList();}
+function goToday(){VIEW_OFF=0;buildDayList();}
 function buildAmal(){
   var al=document.getElementById('a-prlist');if(!al)return;
   var nowSec=curSec();
@@ -859,6 +920,7 @@ function buildAmal(){
 function curSec(){var zp=zoneParts(PLACE.zone,new Date());return zp.h*3600+zp.mi*60+zp.s;}
 function cd(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h>0?_p2(h)+' саат ':'')+_p2(m)+' мүнөт калды';}
 function hms(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return _p2(h)+':'+_p2(m)+':'+_p2(s);}
+function cdDigit(sec){if(sec<0)sec=0;var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h>0?h+':'+_p2(m):_p2(m))+':'+_p2(s);}
 
 function tick(){
   if(!PT)return;
@@ -873,8 +935,9 @@ function tick(){
   var e;
   if(e=document.getElementById('n-next-name'))e.textContent=nm;
   if(e=document.getElementById('n-next-time'))e.textContent=fmtM(PT[nextK]);
-  if(e=document.getElementById('n-countdown'))e.textContent=cd(nextSec-nowSec);
-  document.querySelectorAll('#n-list .t').forEach(function(el){el.classList.toggle('on',!tomorrow&&el.dataset.k===nextK);});
+  if(e=document.getElementById('n-cd-name'))e.textContent=DATIVE[nextK]||nm;
+  if(e=document.getElementById('n-countdown'))e.textContent=cdDigit(nextSec-nowSec);
+  markNext();
   // Орозо
   var imsak=PT.fajr*60,iftar=PT.maghrib*60,tgt,lab;
   if(nowSec<imsak){tgt=imsak;lab='Имсакка чейин';}else if(nowSec<iftar){tgt=iftar;lab='Ифтарга чейин';}else{tgt=imsak+86400;lab='Имсакка чейин';}
@@ -911,6 +974,10 @@ function useGps(){
 }
 
 buildAll();tick();setInterval(tick,1000);
+(function(){var sx=null,sy=null,el=document.getElementById('s-namaz');if(!el)return;
+  el.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+  el.addEventListener('touchend',function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)changeDay(dx<0?1:-1);sx=null;});})();
 
 /* ---- Жөндөөлөр ---- */
 function setPref(k,v){try{localStorage.setItem('pref_'+k,v?'1':'0');}catch(e){}}
