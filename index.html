@@ -76,7 +76,7 @@ body{
 .t.on b,.t.on .time{color:#fff}
 .t.on .ic{color:#fff}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mini{padding:16px;border-radius:20px;text-align:left}
 .mini .ic{width:22px;height:22px;color:var(--acc);margin-bottom:10px}
 .mini .k{font-size:13px;color:var(--ink2)}
@@ -206,6 +206,57 @@ body{
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--accink);font-weight:600;font-size:14px;background:none;border:none;cursor:pointer;margin-bottom:2px}
 .back .ic{width:19px;height:19px}
 
+/* good deeds (tap buttons) */
+.deed{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glassb);margin-bottom:8px;cursor:pointer}
+.deed>.ic{width:20px;height:20px;color:var(--acc)}
+.deed b{flex:1;font-size:16px;font-weight:600}
+.deed .mt{font-size:13px;color:var(--ink2);margin-right:4px}
+
+/* qibla compass */
+.qcard{padding:26px 20px 22px;margin-bottom:14px;display:flex;flex-direction:column;align-items:center}
+.compass{position:relative;width:250px;height:250px;margin:4px auto 6px}
+.compass .dial{position:absolute;inset:0;transition:transform .15s linear}
+.compass .face{width:100%;height:100%}
+.compass .face circle{fill:none;stroke:rgba(16,40,56,.1)}
+.compass .tick{stroke:rgba(16,40,56,.18);stroke-width:2}
+.compass .tickN{stroke:var(--acc);stroke-width:3}
+.compass .lbl{font-size:13px;font-weight:700;fill:var(--ink2)}
+.compass .lblN{fill:var(--accink)}
+.compass .kaaba{position:absolute;top:0;left:50%;transform-origin:50% 125px;margin-left:-19px;width:38px;text-align:center;transition:transform .15s linear}
+.compass .kaaba .kb{width:30px;height:30px;border-radius:9px;background:var(--accgrad);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 8px 16px -8px rgba(22,26,32,.5)}
+.compass .kaaba .kb .ic{width:18px;height:18px;color:#fff;stroke-width:2}
+.compass .kaaba .kt{font-size:11px;font-weight:700;color:var(--accink);margin-top:3px}
+.compass .mid{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--glassb);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.compass .mid .deg{font-size:22px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.compass .mid .dk{font-size:11px;color:var(--ink2);margin-top:3px;letter-spacing:.3px}
+.qstat{font-size:14px;color:var(--ink2);text-align:center;margin:8px 0 2px;line-height:1.5}
+.qstat b{color:var(--accink);font-weight:600}
+
+/* orozo */
+.ohero{padding:24px 22px 22px;text-align:center;margin-bottom:12px}
+.ohero .lab{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accink);font-weight:600}
+.ohero .big{font-size:48px;font-weight:300;letter-spacing:-1.5px;margin:10px 0 2px;font-variant-numeric:tabular-nums;
+  background:var(--accgrad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ohero .sub{font-size:14px;color:var(--ink2);margin-top:4px}
+.otimes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.otime{padding:18px 16px;border-radius:20px;text-align:center}
+.otime .ic{width:24px;height:24px;color:var(--acc);margin-bottom:8px}
+.otime .k{font-size:13px;color:var(--ink2)}
+.otime .v{font-size:24px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+
+/* settings */
+.setgrp{margin-bottom:14px}
+.setrow{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glassb);margin-bottom:8px}
+.setrow>.ic{width:20px;height:20px;color:var(--acc)}
+.setrow b{flex:1;font-size:15px;font-weight:500}
+.setrow .val{font-size:14px;color:var(--ink2);font-weight:500}
+.switch{position:relative;width:48px;height:29px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:999px;background:rgba(16,40,56,.18);transition:.22s}
+.switch i:before{content:"";position:absolute;width:25px;height:25px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.22s;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.switch input:checked + i{background:var(--acc)}
+.switch input:checked + i:before{transform:translateX(19px)}
+
 /* bottom nav */
 .nav{position:absolute;left:14px;right:14px;bottom:14px;height:68px;border-radius:24px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
@@ -294,7 +345,7 @@ body{
       <div class="t"><svg class="ic"><use href="#i-clock"/></svg><b>Куптан</b><span class="time">20:05</span></div>
     </div>
     <div class="grid2">
-      <div class="card mini"><svg class="ic"><use href="#i-compass"/></svg><div class="k">Кыбыла</div><div class="v">218° түш-батыш</div></div>
+      <div class="card mini"><svg class="ic"><use href="#i-compass"/></svg><div class="k">Кыбыла</div><div class="v">245° түштүк-батыш</div></div>
       <div class="card mini"><svg class="ic"><use href="#i-cal"/></svg><div class="k">Бүгүн</div><div class="v">10-декабрь, Бейшемби</div></div>
     </div>
   </div>
@@ -303,7 +354,7 @@ body{
   <div class="screen" id="s-quran">
     <div class="hd"><div><div class="ttl">Куран Карим</div><div class="sub">114 сүрө · аятка басыңыз</div></div></div>
     <input id="qsearch" class="qsearch" type="text" inputmode="search" placeholder="Сүрө издөө: аты же номери" oninput="renderSurahList()">
-    <div class="qnote">Котормо: Шамсуддин Хакимов (убактылуу — Кимсанбай ажынын котормосуна алмаштырылат)</div>
+    <div class="qnote">Азырынча түп нуска араб тексти. Кыргызча котормо (Кимсанбай ажы) жакында кошулат.</div>
     <div id="surahlist" class="list"></div>
     <div id="qload" class="qnote" style="text-align:center;padding:30px 0">Жүктөлүүдө…</div>
     <div id="reader" class="reader" style="display:none">
@@ -382,14 +433,14 @@ body{
         <circle class="bg" cx="105" cy="105" r="50" stroke-width="15"/>
         <circle id="ring-namaz" cx="105" cy="105" r="90" stroke-width="15" fill="none" stroke-linecap="round" stroke="#0bb089" stroke-dasharray="565" stroke-dashoffset="226" transform="rotate(-90 105 105)"/>
         <circle cx="105" cy="105" r="70" stroke-width="15" fill="none" stroke-linecap="round" stroke="#06b6d4" stroke-dasharray="440" stroke-dashoffset="150" transform="rotate(-90 105 105)"/>
-        <circle cx="105" cy="105" r="50" stroke-width="15" fill="none" stroke-linecap="round" stroke="#12c79a" stroke-dasharray="314" stroke-dashoffset="150" transform="rotate(-90 105 105)"/>
+        <circle id="ring-amal" cx="105" cy="105" r="50" stroke-width="15" fill="none" stroke-linecap="round" stroke="#12c79a" stroke-dasharray="314" stroke-dashoffset="150" transform="rotate(-90 105 105)"/>
         <text id="ring-count" x="105" y="100" text-anchor="middle" font-size="30" font-weight="700" fill="#0f1c24">3/5</text>
         <text x="105" y="122" text-anchor="middle" font-size="12" fill="#4f6472">намаз</text>
       </svg>
       <div class="leg">
         <div><i style="background:#0bb089"></i>Намаз <span id="leg-namaz">3/5</span></div>
         <div><i style="background:#06b6d4"></i>Куран <span>32 аят</span></div>
-        <div><i style="background:#12c79a"></i>Амал <span>5/8</span></div>
+        <div><i style="background:#12c79a"></i>Амал <span id="leg-amal">2/4</span></div>
       </div>
     </div>
     <div class="streak">
@@ -404,10 +455,11 @@ body{
     <div class="pr" data-st="" onclick="cycle(this)"><svg class="ic"><use href="#i-clock"/></svg><b>Шам</b><span class="tm">18:40</span><span class="st"></span></div>
     <div class="pr locked" data-st="lock"><svg class="ic"><use href="#i-lock"/></svg><b>Куптан</b><span class="tm">20:05</span><span class="st">убакыт келе элек</span></div>
     <div class="sec">Жакшы амалдар</div>
-    <div class="chk done" onclick="toggleChk(this)"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><b>Куран окуу</b><span class="mt">32 аят</span></div>
-    <div class="chk done" onclick="toggleChk(this)"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><b>Зикир</b></div>
-    <div class="chk" onclick="toggleChk(this)"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><b>Садака</b></div>
-    <div class="chk" onclick="toggleChk(this)"><span class="box"><svg class="ic"><use href="#i-check"/></svg></span><b>Ата-энеге кайрылуу</b></div>
+    <div class="hint"><svg class="ic"><use href="#i-plus"/></svg>Аткарган амалыңызды басып белгилеңиз</div>
+    <div class="deed" data-done="1" onclick="toggleDeed(this)"><svg class="ic"><use href="#i-book"/></svg><b>Куран окуу</b><span class="mt">32 аят</span><span class="st"></span></div>
+    <div class="deed" data-done="1" onclick="toggleDeed(this)"><svg class="ic"><use href="#i-moon"/></svg><b>Зикир</b><span class="st"></span></div>
+    <div class="deed" data-done="" onclick="toggleDeed(this)"><svg class="ic"><use href="#i-donate"/></svg><b>Садака</b><span class="st"></span></div>
+    <div class="deed" data-done="" onclick="toggleDeed(this)"><svg class="ic"><use href="#i-hand"/></svg><b>Ата-энеге кайрылуу</b><span class="st"></span></div>
   </div>
 
   <!-- ================= ИМАМДАР ================= -->
@@ -444,10 +496,77 @@ body{
       <div class="tile" onclick="go('imams',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-users"/></svg></span><b>Имамдар</b><span>Биздин коллектив</span></div>
       <div class="tile" onclick="go('jaria',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-announce"/></svg></span><b>Жарыялар</b><span>Мечиттин кабарлары</span></div>
       <div class="tile" onclick="go('sadaka',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-donate"/></svg></span><b>Садака</b><span>Сборлор</span></div>
-      <div class="tile" onclick="sheet('soon')"><span class="tic"><svg class="ic"><use href="#i-compass"/></svg></span><b>Кыбыла</b><span>Багыт</span></div>
-      <div class="tile" onclick="sheet('soon')"><span class="tic"><svg class="ic"><use href="#i-cal"/></svg></span><b>Орозо</b><span>Имсак · ифтар</span></div>
-      <div class="tile" onclick="sheet('soon')"><span class="tic"><svg class="ic"><use href="#i-cog"/></svg></span><b>Жөндөөлөр</b><span>Тил · билдирүү</span></div>
+      <div class="tile" onclick="go('qibla',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-compass"/></svg></span><b>Кыбыла</b><span>Меккенин багыты</span></div>
+      <div class="tile" onclick="go('orozo',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-cal"/></svg></span><b>Орозо</b><span>Имсак · ифтар</span></div>
+      <div class="tile" onclick="go('settings',navBtn('dagy'))"><span class="tic"><svg class="ic"><use href="#i-cog"/></svg></span><b>Жөндөөлөр</b><span>Тил · билдирүү</span></div>
     </div>
+  </div>
+
+  <!-- ================= КЫБЫЛА ================= -->
+  <div class="screen" id="s-qibla">
+    <button class="back" onclick="go('dagy',navBtn('dagy'))"><svg class="ic"><use href="#i-back"/></svg>Дагы</button>
+    <div class="hd" style="padding-top:2px"><div><div class="ttl">Кыбыла</div><div class="sub">Меккенин багыты</div></div></div>
+    <div class="card qcard">
+      <div class="compass">
+        <div class="dial" id="qdial">
+          <svg class="face" viewBox="0 0 250 250">
+            <circle cx="125" cy="125" r="118"/>
+            <line class="tickN" x1="125" y1="9" x2="125" y2="27"/>
+            <line class="tick" x1="241" y1="125" x2="223" y2="125"/>
+            <line class="tick" x1="125" y1="241" x2="125" y2="223"/>
+            <line class="tick" x1="9" y1="125" x2="27" y2="125"/>
+            <text class="lbl lblN" x="125" y="47" text-anchor="middle">Түндүк</text>
+            <text class="lbl" x="200" y="129" text-anchor="middle">Чыгыш</text>
+            <text class="lbl" x="125" y="212" text-anchor="middle">Түштүк</text>
+            <text class="lbl" x="50" y="129" text-anchor="middle">Батыш</text>
+          </svg>
+          <div class="kaaba" id="qkaaba"><div class="kb"><svg class="ic"><use href="#i-mosque"/></svg></div><div class="kt">Кааба</div></div>
+        </div>
+        <div class="mid"><div class="deg" id="qdeg">—</div><div class="dk">кыбыла</div></div>
+      </div>
+      <div class="qstat"><span id="qcity">Бишкек</span> боюнча кыбыла: <b id="qdeg2">—</b></div>
+      <button class="btn" id="qbtn" onclick="startQibla()" style="margin-top:14px"><svg class="ic"><use href="#i-compass"/></svg>Компасты иштетүү</button>
+    </div>
+    <div class="qnote">Телефонуңузду тегиз кармап, жебе Каабаны көрсөткөнгө чейин бурулуңуз. Компас GPS жана магнит сенсорун колдонот.</div>
+  </div>
+
+  <!-- ================= ОРОЗО ================= -->
+  <div class="screen" id="s-orozo">
+    <button class="back" onclick="go('dagy',navBtn('dagy'))"><svg class="ic"><use href="#i-back"/></svg>Дагы</button>
+    <div class="hd" style="padding-top:2px"><div><div class="ttl">Орозо</div><div class="sub">Бүгүн · Бейшемби, 10-декабрь</div></div></div>
+    <div class="card ohero">
+      <div class="lab" id="olabel">Ифтарга чейин</div>
+      <div class="big" id="ocount">00:00:00</div>
+      <div class="sub">Орозо ачууга калган убакыт</div>
+    </div>
+    <div class="otimes">
+      <div class="card otime"><svg class="ic"><use href="#i-clock"/></svg><div class="k">Имсак (саарлык)</div><div class="v">05:12</div></div>
+      <div class="card otime"><svg class="ic"><use href="#i-moon"/></svg><div class="k">Ифтар (ооз ачуу)</div><div class="v">18:40</div></div>
+    </div>
+    <div class="card acard">
+      <div class="meta"><div class="av"><svg class="ic"><use href="#i-cal"/></svg></div>Рамазан айы</div>
+      <h4>Орозо 2027-жылы</h4>
+      <p>Болжолдуу Рамазан айы: 18-февраль — 19-март 2027. Так даталар мечиттин жарыясында билдирилет.</p>
+    </div>
+  </div>
+
+  <!-- ================= ЖӨНДӨӨЛӨР ================= -->
+  <div class="screen" id="s-settings">
+    <button class="back" onclick="go('dagy',navBtn('dagy'))"><svg class="ic"><use href="#i-back"/></svg>Дагы</button>
+    <div class="hd" style="padding-top:2px"><div><div class="ttl">Жөндөөлөр</div><div class="sub">Тууралоолор</div></div></div>
+    <div class="sec">Жалпы</div>
+    <div class="setgrp">
+      <div class="setrow"><svg class="ic"><use href="#i-pin"/></svg><b>Шаар</b><span class="val">Бишкек</span></div>
+      <div class="setrow"><svg class="ic"><use href="#i-clock"/></svg><b>Эсептөө ыкмасы</b><span class="val">Диянат</span></div>
+      <div class="setrow"><svg class="ic"><use href="#i-book"/></svg><b>Тил</b><span class="val">Кыргызча</span></div>
+    </div>
+    <div class="sec">Билдирүүлөр</div>
+    <div class="setgrp">
+      <label class="setrow"><svg class="ic"><use href="#i-bell"/></svg><b>Азан эскертүүсү</b><span class="switch"><input type="checkbox" id="pf-azan" onchange="setPref('azan',this.checked)"><i></i></span></label>
+      <label class="setrow"><svg class="ic"><use href="#i-mosque"/></svg><b>Жамаат намазы</b><span class="switch"><input type="checkbox" id="pf-jamaat" onchange="setPref('jamaat',this.checked)"><i></i></span></label>
+      <label class="setrow"><svg class="ic"><use href="#i-announce"/></svg><b>Жарыялар</b><span class="switch"><input type="checkbox" id="pf-jaria" onchange="setPref('jaria',this.checked)"><i></i></span></label>
+    </div>
+    <div class="qnote" style="text-align:center;margin-top:6px">Ыйман Медиа · 1.0 нускасы<br>Ыйман мечити үчүн</div>
   </div>
 
   <!-- ================= NAV ================= -->
@@ -535,7 +654,7 @@ function openSurah(i){
   document.getElementById('r-ayat').innerHTML=s.ayat.map(function(ay,k){
     return '<div class="ay" onclick="sheet(\'audio\')"><div class="ayhd"><div class="ayn">'+(k+1)+'</div>'+
       '<div class="play"><svg class="ic"><use href="#i-playc"/></svg>Кары окуйт</div></div>'+
-      '<div class="arab">'+ay.a+'</div><div class="tr">'+ay.t+'</div></div>';
+      '<div class="arab">'+ay.a+'</div></div>';
   }).join('');
   document.querySelector('.screen.on').scrollTop=0;
 }
@@ -551,7 +670,16 @@ var SHEETS={
  soon:{i:'i-cog',h:'Жакында',p:'Бул бөлүм даярдалып жатат. Кийинки версияда кошулат.'}
 };
 function navBtn(s){return document.querySelector('.nav button[data-s="'+s+'"]');}
-function toggleChk(el){el.classList.toggle('done');}
+function renderDeed(el){var s=el.querySelector('.st');
+  if(el.dataset.done==='1'){s.className='st okudu';s.innerHTML='<svg class="ic"><use href="#i-check"/></svg>Аткарылды';}
+  else{s.className='st';s.innerHTML='<svg class="ic"><use href="#i-plus"/></svg>Белгилөө';}}
+function toggleDeed(el){el.dataset.done=el.dataset.done==='1'?'':'1';renderDeed(el);updateDeeds();}
+function updateDeeds(){
+  var ds=document.querySelectorAll('#s-amal .deed');var done=0;
+  ds.forEach(function(d){if(d.dataset.done==='1')done++;});
+  var tot=ds.length||1;
+  var lg=document.getElementById('leg-amal');if(lg)lg.textContent=done+'/'+tot;
+  var r=document.getElementById('ring-amal');if(r)r.setAttribute('stroke-dashoffset',314*(1-done/tot));}
 function stHtml(st){
   if(st==='okudu')return{cls:'st okudu',html:'<svg class="ic"><use href="#i-check"/></svg>Окудум'};
   if(st==='kazy')return{cls:'st kazy',html:'<svg class="ic"><use href="#i-clock"/></svg>Каза'};
@@ -570,6 +698,57 @@ function updateRing(){
 }
 document.querySelectorAll('#s-amal .pr:not(.locked)').forEach(renderPr);
 updateRing();
+document.querySelectorAll('#s-amal .deed').forEach(renderDeed);
+updateDeeds();
+
+/* ---- Кыбыла (компас) ---- */
+function qiblaBearing(lat,lng){
+  var K=21.4225*Math.PI/180,Kl=39.8262*Math.PI/180,la=lat*Math.PI/180,lo=lng*Math.PI/180;
+  var dL=Kl-lo,y=Math.sin(dL),x=Math.cos(la)*Math.tan(K)-Math.sin(la)*Math.cos(dL);
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+var QB={qibla:qiblaBearing(42.8746,74.5698),heading:0};
+function updateCompass(){
+  var d=document.getElementById('qdial');if(d)d.style.transform='rotate('+(-QB.heading)+'deg)';
+  var k=document.getElementById('qkaaba');if(k&&QB.qibla!=null){k.style.transform='rotate('+QB.qibla+'deg)';
+    var net=QB.qibla-QB.heading;k.querySelectorAll('.kb,.kt').forEach(function(x){x.style.transform='rotate('+(-net)+'deg)';});}
+  if(QB.qibla!=null){var t=Math.round(QB.qibla)+'°';
+    var e1=document.getElementById('qdeg');if(e1)e1.textContent=t;
+    var e2=document.getElementById('qdeg2');if(e2)e2.textContent=t;}
+}
+function onOrient(e){var h=(e.webkitCompassHeading!=null)?e.webkitCompassHeading:(e.alpha!=null?360-e.alpha:0);QB.heading=h;updateCompass();}
+function startQibla(){
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){
+    QB.lat=p.coords.latitude;QB.lng=p.coords.longitude;QB.qibla=qiblaBearing(QB.lat,QB.lng);
+    var c=document.getElementById('qcity');if(c)c.textContent='Жайгашууңуз';updateCompass();},function(){});}
+  function add(){window.addEventListener('deviceorientationabsolute',onOrient,true);window.addEventListener('deviceorientation',onOrient,true);
+    var b=document.getElementById('qbtn');if(b)b.style.display='none';}
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')add();}).catch(function(){});
+  }else{add();}
+}
+updateCompass();
+
+/* ---- Орозо таймер ---- */
+function tickOrozo(){
+  var el=document.getElementById('ocount');if(!el)return;
+  var now=new Date();
+  var imsak=new Date(now);imsak.setHours(5,12,0,0);
+  var iftar=new Date(now);iftar.setHours(18,40,0,0);
+  var target,label;
+  if(now<imsak){target=imsak;label='Имсакка чейин';}
+  else if(now<iftar){target=iftar;label='Ифтарга чейин';}
+  else{target=new Date(imsak.getTime()+86400000);label='Имсакка чейин';}
+  var diff=Math.max(0,target-now),h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  el.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  var lb=document.getElementById('olabel');if(lb)lb.textContent=label;
+}
+setInterval(tickOrozo,1000);tickOrozo();
+
+/* ---- Жөндөөлөр ---- */
+function setPref(k,v){try{localStorage.setItem('pref_'+k,v?'1':'0');}catch(e){}}
+function getPref(k,d){try{var v=localStorage.getItem('pref_'+k);return v==null?d:v==='1';}catch(e){return d;}}
+['azan','jamaat','jaria'].forEach(function(k){var el=document.getElementById('pf-'+k);if(el)el.checked=getPref(k,true);});
 function sheet(k){
   var d=SHEETS[k];
   document.getElementById('sheetbody').innerHTML=
