@@ -14,12 +14,12 @@
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
-  --bg:#eef3f6; --ink:#0f1c24; --ink2:#4f6472; --ink3:#6b7c88;
+  --bg:#eef3f6; --ink:#0f1c24; --ink2:#4f6472; --ink3:#5c6d78;
   --glass:rgba(255,255,255,.72); --glassb:rgba(255,255,255,.9);
   --line:rgba(16,40,56,.08);
   --acc:#0bb089; --acc2:#06b6d4; --accink:#07614c;
   --accgrad:linear-gradient(135deg,#10c79a 0%,#06b6d4 100%);
-  --shadow:0 18px 40px -18px rgba(13,60,80,.35);
+  --shadow:0 18px 40px -18px rgba(22,26,32,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -72,7 +72,7 @@ body{
 .t .ic{width:20px;height:20px;color:var(--acc)}
 .t b{font-weight:600;font-size:16px;flex:1}
 .t .time{font-weight:600;font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.t.on{background:var(--accgrad);border:none;box-shadow:0 12px 24px -14px rgba(13,60,80,.45)}
+.t.on{background:var(--accgrad);border:none;box-shadow:0 12px 24px -14px rgba(22,26,32,.45)}
 .t.on b,.t.on .time{color:#fff}
 .t.on .ic{color:#fff}
 
@@ -143,7 +143,7 @@ body{
 .dstat b{font-weight:600}
 .dstat .goal{color:var(--ink2)}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:16px;
-  background:var(--accgrad);color:#fff;font-size:16px;font-weight:600;border:none;box-shadow:0 12px 24px -14px rgba(13,60,80,.45)}
+  background:var(--accgrad);color:#fff;font-size:16px;font-weight:600;border:none;box-shadow:0 12px 24px -14px rgba(22,26,32,.45)}
 .btn .ic{width:20px;height:20px;color:#fff}
 .finik{display:flex;align-items:center;gap:7px;justify-content:center;margin-top:10px;font-size:12px;color:var(--ink2)}
 .finik b{color:var(--accink)}
@@ -182,7 +182,7 @@ body{
 .st.okudu{background:rgba(11,176,137,.14);color:var(--accink);border:1px solid transparent}
 .st.kazy{background:rgba(234,160,20,.18);color:#7a4f06;border:1px solid transparent}
 .st.jok{background:rgba(226,75,74,.14);color:#a32d2d;border:1px solid transparent}
-.pr.locked{opacity:.62}
+.pr.locked .st{color:var(--ink3)}
 .pr.locked .st{cursor:default;border:none;background:none;color:var(--ink3);min-width:0}
 
 /* imams */
@@ -209,7 +209,7 @@ body{
 /* bottom nav */
 .nav{position:absolute;left:14px;right:14px;bottom:14px;height:68px;border-radius:24px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border:1px solid var(--glassb);box-shadow:0 20px 40px -16px rgba(13,60,80,.4);
+  border:1px solid var(--glassb);box-shadow:0 20px 40px -16px rgba(22,26,32,.4);
   display:flex;justify-content:space-around;align-items:center;padding:0 6px;z-index:50}
 .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;
   color:var(--ink3);font-size:11px;font-weight:600;flex:1;padding:8px 0;cursor:pointer}
