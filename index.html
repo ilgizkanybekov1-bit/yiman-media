@@ -146,6 +146,15 @@ body{
 .ktext .ktaf{border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
 .ktext .ktaf p{font-size:14px;color:var(--ink2);line-height:1.6}
 .kauthor{margin-top:18px;font-size:12px;color:var(--ink3);text-align:center}
+.qplayer{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--glassb);margin-bottom:14px}
+.qpbtn{flex:none;width:44px;height:44px;border-radius:50%;border:none;background:var(--accgrad);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qpbtn .ic{width:20px;height:20px;color:#fff;fill:#fff}
+.qpinfo{flex:1;min-width:0}
+.qptitle{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.qpseek{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:999px;background:rgba(16,40,56,.12);outline:none;margin:0}
+.qpseek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--acc);cursor:pointer}
+.qpseek::-moz-range-thumb{width:15px;height:15px;border:none;border-radius:50%;background:var(--acc);cursor:pointer}
+.qptime{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
 
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--accink);font-weight:600;font-size:15px;margin:4px 0 8px;background:none;border:none;cursor:pointer}
 
@@ -346,6 +355,7 @@ body{
   <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2.5c2 2 3.2 3.2 3.2 4.6 0 1.5-1.4 2.4-3.2 2.4S8.8 8.6 8.8 7.1C8.8 5.7 10 4.5 12 2.5Z"/><path d="M4 21v-7a8 8 0 0 1 16 0v7"/><path d="M4 21h16"/><path d="M9.5 21v-3a2.5 2.5 0 0 1 5 0v3"/><path d="M4 14H2M22 14h-2M4 10v11M20 10v11"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-1.5-1.2-3.5-2-6-2H4v14h2c2.5 0 4.5.8 6 2 1.5-1.2 3.5-2 6-2h2V4h-2c-2.5 0-4.5.8-6 2Z"/><path d="M12 6v14"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></symbol>
   <symbol id="i-playc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.5v7l5-3.5-5-3.5Z"/></symbol>
   <symbol id="i-announce" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h3l6 4V5l-6 4H5a1 1 0 0 0-1 1Z"/><path d="M18 8.5a5 5 0 0 1 0 7"/></symbol>
   <symbol id="i-donate" viewBox="0 0 24 24"><path d="M12 20s-6.5-4-8.5-8A4 4 0 0 1 12 8a4 4 0 0 1 8.5 4C18.5 16 12 20 12 20Z"/><path d="M12 8v5M9.5 10.5h5"/></symbol>
@@ -410,9 +420,18 @@ body{
     <div id="reader" class="reader" style="display:none">
       <button class="back" onclick="closeReader()"><svg class="ic" style="width:20px;height:20px"><use href="#i-back"/></svg>Сүрөлөр</button>
       <div class="hd" style="padding-top:0"><div><div class="ttl" id="r-name"></div><div class="sub" id="r-sub"></div></div></div>
+      <div class="qplayer">
+        <button class="qpbtn" id="qpbtn" onclick="togglePlay()" aria-label="Угуу"><svg class="ic"><use href="#i-play" id="qpuse"/></svg></button>
+        <div class="qpinfo">
+          <div class="qptitle">Кары окуусу — Умаркул кары Коймуратов</div>
+          <input type="range" class="qpseek" id="qpseek" min="0" max="1000" value="0" step="1" oninput="seekAudio(this.value)" aria-label="Убакыт">
+          <div class="qptime"><span id="qpcur">0:00</span><span id="qpdur">0:00</span></div>
+        </div>
+      </div>
       <div class="qtabs"><button class="qtab on" id="qt-ar" onclick="qtab('ar')">Араб</button><button class="qtab" id="qt-kg" onclick="qtab('kg')">Котормо</button></div>
       <div id="r-ayat"></div>
       <div id="r-trans" style="display:none"></div>
+      <audio id="qaudio" preload="none"></audio>
     </div>
   </div>
 
@@ -640,7 +659,8 @@ function go(id,btn){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   document.querySelector('.screen.on').scrollTop=0;
-  if(id==='quran') closeReader();
+  if(id==='quran'){closeReader();}
+  else{var a=document.getElementById('qaudio'); if(a)a.pause();}
 }
 
 var SURAHS=[];
@@ -682,11 +702,11 @@ function renderSurahList(){
   var q=(inp?inp.value:'').trim().toLowerCase();
   var list=SURAHS.filter(function(s){
     if(!q)return true;
-    return (''+s.n)===q || s.nm.toLowerCase().indexOf(q)>=0 || (s.tr||'').toLowerCase().indexOf(q)>=0;
+    return (''+s.n)===q || (s.ky||s.nm||'').toLowerCase().indexOf(q)>=0 || (s.nm||'').toLowerCase().indexOf(q)>=0;
   });
   var h=list.map(function(s){
     return '<div class="srow" onclick="openSurah('+(s.n-1)+')"><div class="snum">'+s.n+'</div>'+
-      '<div class="nm"><b>'+s.nm+'</b><span>'+s.tr+' · '+s.c+' аят</span></div>'+
+      '<div class="nm"><b>'+(s.ky||s.nm)+'</b><span>'+s.c+' аят</span></div>'+
       '<div class="ar">'+s.ar+'</div>'+
       '<svg class="ic" style="width:18px;height:18px;color:var(--ink3)"><use href="#i-chev"/></svg></div>';
   }).join('');
@@ -697,16 +717,57 @@ function openSurah(i){
   document.getElementById('surahlist').style.display='none';
   var qs=document.getElementById('qsearch'); if(qs)qs.style.display='none';
   document.getElementById('reader').style.display='block';
-  document.getElementById('r-name').textContent=s.nm;
-  document.getElementById('r-sub').textContent=s.tr+' · '+s.c+' аят';
+  document.getElementById('r-name').textContent=s.ky||s.nm;
+  document.getElementById('r-sub').textContent=s.c+' аят';
   document.getElementById('r-ayat').innerHTML=s.ayat.map(function(ay,k){
-    return '<div class="ay" onclick="sheet(\'audio\')"><div class="ayhd"><div class="ayn">'+(k+1)+'</div>'+
+    return '<div class="ay" onclick="ayAudio()"><div class="ayhd"><div class="ayn">'+(k+1)+'</div>'+
       '<div class="play"><svg class="ic"><use href="#i-playc"/></svg>Кары окуйт</div></div>'+
       '<div class="arab">'+ay.a+'</div></div>';
   }).join('');
-  R_CUR=s.n; renderTrans(s.n); qtab('ar');
+  R_CUR=s.n;
+  var pl=document.querySelector('.qplayer'); if(pl)pl.style.display=AUDIO_READY?'flex':'none';
+  if(AUDIO_READY)setSuraAudio(s.n);
+  renderTrans(s.n); qtab('ar');
   document.querySelector('.screen.on').scrollTop=0;
 }
+var AUDIO_READY=false; // true болгондо сүрө аудиосу иштейт (бардык 114 файл жүктөлгөндө)
+var AUDIO_BASE='https://github.com/ilgizkanybekov1-bit/yiman-media/releases/download/quran-audio-ar-v1/';
+function ayAudio(){ if(AUDIO_READY)playSura(); else sheet('audio'); }
+function _fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+function setSuraAudio(n){
+  var a=document.getElementById('qaudio'); if(!a)return;
+  a.pause(); a.src=AUDIO_BASE+('00'+n).slice(-3)+'.mp3'; a.load();
+  setPlayIcon(false);
+  document.getElementById('qpseek').value=0;
+  document.getElementById('qpcur').textContent='0:00';
+  document.getElementById('qpdur').textContent='0:00';
+}
+function setPlayIcon(playing){
+  document.getElementById('qpuse').setAttribute('href', playing?'#i-pause':'#i-play');
+}
+function togglePlay(){
+  var a=document.getElementById('qaudio'); if(!a||!a.src)return;
+  if(a.paused){a.play().catch(function(){});}else{a.pause();}
+}
+function playSura(){
+  var a=document.getElementById('qaudio'); if(!a)return;
+  if(a.paused)a.play().catch(function(){});
+}
+function seekAudio(v){
+  var a=document.getElementById('qaudio'); if(!a||!a.duration)return;
+  a.currentTime=(v/1000)*a.duration;
+}
+(function initAudio(){
+  var a=document.getElementById('qaudio'); if(!a)return;
+  a.addEventListener('play',function(){setPlayIcon(true);});
+  a.addEventListener('pause',function(){setPlayIcon(false);});
+  a.addEventListener('ended',function(){setPlayIcon(false);});
+  a.addEventListener('loadedmetadata',function(){document.getElementById('qpdur').textContent=_fmt(a.duration);});
+  a.addEventListener('timeupdate',function(){
+    document.getElementById('qpcur').textContent=_fmt(a.currentTime);
+    if(a.duration)document.getElementById('qpseek').value=Math.round(a.currentTime/a.duration*1000);
+  });
+})();
 var KG=null, R_CUR=0;
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function renderTrans(n){
@@ -734,6 +795,7 @@ function qtab(m){
   document.getElementById('qt-kg').classList.toggle('on',!ar);
 }
 function closeReader(){
+  var a=document.getElementById('qaudio'); if(a)a.pause();
   document.getElementById('reader').style.display='none';
   document.getElementById('surahlist').style.display='flex';
   var qs=document.getElementById('qsearch'); if(qs)qs.style.display='';
