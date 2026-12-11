@@ -1,4 +1,4 @@
-const CACHE = 'yiman-v7';
+const CACHE = 'yiman-v8';
 const ASSETS = ['./', './index.html', './quran.json', './quran-kg.json', './icon.svg', './manifest.json'];
 const STATIC = /(quran\.json|quran-kg\.json|icon\.svg|manifest\.json)$/;
 
