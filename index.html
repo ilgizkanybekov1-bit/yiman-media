@@ -137,6 +137,15 @@ body{
 .reader .play .ic{width:16px;height:16px}
 .reader .arab{font-size:26px;line-height:2;text-align:right;direction:rtl;font-family:"Scheherazade New","Times New Roman",serif;margin-bottom:10px}
 .reader .tr{font-size:15px;color:var(--ink2);line-height:1.55}
+.qtabs{display:flex;gap:6px;background:var(--glass);border:1px solid var(--glassb);border-radius:14px;padding:4px;margin:4px 0 14px}
+.qtab{flex:1;padding:10px;border:none;background:none;border-radius:11px;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer}
+.qtab.on{background:var(--accgrad);color:#fff}
+.ktext{padding:4px 2px 8px}
+.ktext .kintro{font-size:13px;color:var(--ink2);margin-bottom:14px}
+.ktext p{font-size:16px;line-height:1.7;margin-bottom:11px;color:var(--ink)}
+.ktext .ktaf{border-top:1px solid var(--line);margin-top:6px;padding-top:14px}
+.ktext .ktaf p{font-size:14px;color:var(--ink2);line-height:1.6}
+.kauthor{margin-top:18px;font-size:12px;color:var(--ink3);text-align:center}
 
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--accink);font-weight:600;font-size:15px;margin:4px 0 8px;background:none;border:none;cursor:pointer}
 
@@ -395,13 +404,15 @@ body{
   <div class="screen" id="s-quran">
     <div class="hd"><div><div class="ttl">Куран Карим</div><div class="sub">114 сүрө · аятка басыңыз</div></div></div>
     <input id="qsearch" class="qsearch" type="text" inputmode="search" placeholder="Сүрө издөө: аты же номери" oninput="renderSurahList()">
-    <div class="qnote">Азырынча түп нуска араб тексти. Кыргызча котормо (Кимсанбай ажы) жакында кошулат.</div>
+    <div class="qnote">Араб түп нускасы жана кыргызча котормо. Сүрөнү ачып, «Котормо» деген жерге басыңыз.</div>
     <div id="surahlist" class="list"></div>
     <div id="qload" class="qnote" style="text-align:center;padding:30px 0">Жүктөлүүдө…</div>
     <div id="reader" class="reader" style="display:none">
       <button class="back" onclick="closeReader()"><svg class="ic" style="width:20px;height:20px"><use href="#i-back"/></svg>Сүрөлөр</button>
       <div class="hd" style="padding-top:0"><div><div class="ttl" id="r-name"></div><div class="sub" id="r-sub"></div></div></div>
+      <div class="qtabs"><button class="qtab on" id="qt-ar" onclick="qtab('ar')">Араб</button><button class="qtab" id="qt-kg" onclick="qtab('kg')">Котормо</button></div>
       <div id="r-ayat"></div>
+      <div id="r-trans" style="display:none"></div>
     </div>
   </div>
 
@@ -693,7 +704,34 @@ function openSurah(i){
       '<div class="play"><svg class="ic"><use href="#i-playc"/></svg>Кары окуйт</div></div>'+
       '<div class="arab">'+ay.a+'</div></div>';
   }).join('');
+  R_CUR=s.n; renderTrans(s.n); qtab('ar');
   document.querySelector('.screen.on').scrollTop=0;
+}
+var KG=null, R_CUR=0;
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderTrans(n){
+  var box=document.getElementById('r-trans');
+  var item=KG&&KG[n];
+  if(!item){box.innerHTML='<div class="qnote" style="padding:20px 0;text-align:center">Котормо жүктөлүүдө…</div>';return;}
+  var lines=item.text.split('\n'), out='', intro='', taf=[], ayah=[], blank=0, inTaf=false;
+  lines.forEach(function(l,i){
+    l=l.trim();
+    if(i===0 && /турат\.?$/.test(l)){intro=l;return;}
+    if(l===''){blank++; if(blank>=1 && ayah.length)inTaf=true; return;}
+    (inTaf?taf:ayah).push(l);
+  });
+  if(intro)out+='<div class="kintro">'+esc(intro)+'</div>';
+  out+=ayah.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+  if(taf.length)out+='<div class="ktaf">'+taf.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>';
+  out+='<div class="kauthor">Котормо: Садыбакас ажы Доолов</div>';
+  box.innerHTML='<div class="ktext">'+out+'</div>';
+}
+function qtab(m){
+  var ar=m==='ar';
+  document.getElementById('r-ayat').style.display=ar?'block':'none';
+  document.getElementById('r-trans').style.display=ar?'none':'block';
+  document.getElementById('qt-ar').classList.toggle('on',ar);
+  document.getElementById('qt-kg').classList.toggle('on',!ar);
 }
 function closeReader(){
   document.getElementById('reader').style.display='none';
@@ -1001,6 +1039,10 @@ fetch('quran.json').then(function(r){return r.json();}).then(function(d){
 }).catch(function(){
   var l=document.getElementById('qload'); if(l)l.textContent='Куран жүктөлгөн жок. Интернетти текшериңиз.';
 });
+fetch('quran-kg.json').then(function(r){return r.json();}).then(function(d){
+  KG={}; d.forEach(function(s){KG[s.n]=s;});
+  if(R_CUR)renderTrans(R_CUR);
+}).catch(function(){});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>

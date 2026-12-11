@@ -1,6 +1,6 @@
-const CACHE = 'yiman-v2';
-const ASSETS = ['./', './index.html', './quran.json', './icon.svg', './manifest.json'];
-const STATIC = /(quran\.json|icon\.svg|manifest\.json)$/;
+const CACHE = 'yiman-v3';
+const ASSETS = ['./', './index.html', './quran.json', './quran-kg.json', './icon.svg', './manifest.json'];
+const STATIC = /(quran\.json|quran-kg\.json|icon\.svg|manifest\.json)$/;
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
