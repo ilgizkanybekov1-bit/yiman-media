@@ -730,7 +730,7 @@ function openSurah(i){
   renderTrans(s.n); qtab('ar');
   document.querySelector('.screen.on').scrollTop=0;
 }
-var AUDIO_READY=false; // true болгондо сүрө аудиосу иштейт (бардык 114 файл жүктөлгөндө)
+var AUDIO_READY=true; // true болгондо сүрө аудиосу иштейт (бардык 114 файл жүктөлгөндө)
 var AUDIO_BASE='https://github.com/ilgizkanybekov1-bit/yiman-media/releases/download/quran-audio-ar-v1/';
 function ayAudio(){ if(AUDIO_READY)playSura(); else sheet('audio'); }
 function _fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
